@@ -1,0 +1,50 @@
+{
+  "model": {
+    "provider": "mimo",
+    "model_name": "mimo-v2.5-pro",
+    "api_base": "https://api.xiaomimimo.com/v1",
+    "max_tokens": 4096,
+    "temperature": 0.3
+  },
+  "ocr": {
+    "engine": "tesseract",
+    "language": "chi_sim+eng",
+    "dpi": 300,
+    "preprocessing": true,
+    "contrast_enhance": 1.5
+  },
+  "parser": {
+    "max_file_size_mb": 100,
+    "pdf_extract_tables": true,
+    "xlsx_max_rows": 100000
+  },
+  "nlu": {
+    "max_summary_length": 500,
+    "sentiment_enabled": true,
+    "classification_enabled": true
+  },
+  "entity": {
+    "confidence_threshold": 0.7,
+    "dedup_enabled": true,
+    "normalize_money": true,
+    "normalize_date": true
+  },
+  "knowledge_graph": {
+    "storage_backend": "networkx",
+    "max_entities": 1000000,
+    "similarity_threshold": 0.85,
+    "auto_merge": true
+  },
+  "dag": {
+    "max_parallel_tasks": 6,
+    "task_timeout_seconds": 300,
+    "retry_max": 3
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8012,
+    "workers": 4,
+    "temp_dir": "/tmp/cortex",
+    "output_dir": "/data/cortex/output"
+  }
+}

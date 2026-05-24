@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  cortex:
+    build: .
+    ports:
+      - "8012:8012"
+    volumes:
+      - ./config:/app/config
+      - /data:/data
+      - /tmp/cortex:/tmp/cortex
+    environment:
+      - CORTEX_CONFIG=/app/config/settings.json
+      - CORTEX_API_KEY=${CORTEX_API_KEY}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8012/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
